@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react"
+import Profilebutton from "./components/ui/Profilebutton";
+import UserProfile from "./pages/UserProfile";
+import AuthPopup from "./components/ui/AuthPopup";
 import {
 	BrowserRouter as Router,
 	Routes,
@@ -45,6 +48,9 @@ function HomePage() {
 
 	return (
 		<div className="app-container">
+			<Profilebutton/>
+			<AuthPopup/>
+	          
 			<h1 className="text-3xl heading-animation">
 				<div className="heading-container">
 					{headingLetters.map((letter, index) => (
@@ -383,6 +389,8 @@ function App() {
 			<Routes>
 				<Route path="/" element={<HomePage />} />
 				<Route path="/generated" element={<GeneratedPage />} />
+				<Route path="/userprofile" element={<UserProfile />} />
+				
 			</Routes>
 		</Router>
 	)
